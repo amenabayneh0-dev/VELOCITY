@@ -1,0 +1,5 @@
+import { useReveal } from '../hooks.js'
+export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
+  const [ref, seen] = useReveal()
+  return <Tag ref={ref} className={`reveal ${seen ? 'in' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>{children}</Tag>
+}
